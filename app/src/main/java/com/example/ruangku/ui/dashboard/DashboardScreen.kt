@@ -369,5 +369,21 @@ fun DashboardScreen(
                     }
                 }
             }
+            // FOOTER
+            item {
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Text(
+                    text = "RuangKu • Fapertek UMY",
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 10.dp),
+                    color = Color.Gray,
+                    fontSize = 11.sp
+                )
+            }
+        }
+    }
+}
 
 
