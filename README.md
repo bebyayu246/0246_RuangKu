@@ -170,6 +170,8 @@ Berikut merupakan catatan perkembangan pengembangan project RuangKu berdasarkan 
 - Menambahkan fitur menandai seluruh notifikasi sebagai telah dibaca.
 - Menyiapkan integrasi Firebase Cloud Messaging (FCM) untuk push notification.
 
+🗓️ Minggu 2
+
 📌 **Progres 21–23 Desember 2026 – Pengujian dan Persiapan Integrasi**
 
 - Melakukan pengujian berbagai endpoint API menggunakan Postman.
