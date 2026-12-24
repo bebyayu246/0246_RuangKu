@@ -130,3 +130,23 @@ fun DashboardScreen(
                 }
             }
 
+            // SAPAAN PENGGUNA
+            item {
+                Column {
+                    Text(
+                        text = "Halo, $namaPengguna!",
+                        fontSize = 23.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+
+                    Spacer(modifier = Modifier.height(5.dp))
+
+                    Text(
+                        text = "Temukan ruangan yang sesuai dengan kebutuhanmu.",
+                        fontSize = 13.sp,
+                        color = Color.Gray
+                    )
+                }
+            }
+
