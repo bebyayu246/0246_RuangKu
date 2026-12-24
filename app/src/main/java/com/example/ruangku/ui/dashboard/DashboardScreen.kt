@@ -260,4 +260,114 @@ fun DashboardScreen(
                     )
                 }
             }
+// DAFTAR RUANGAN
+            if (ruanganTersaring.isEmpty()) {
+                item {
+                    Text(
+                        text = "Ruangan tidak ditemukan.",
+                        color = Color.Gray,
+                        modifier = Modifier.padding(vertical = 20.dp)
+                    )
+                }
+            } else {
+                items(ruanganTersaring) { ruangan ->
+
+                    Card(
+                        onClick = {
+                            onRoomClick(ruangan.nama)
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(16.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surface
+                        ),
+                        elevation = CardDefaults.cardElevation(
+                            defaultElevation = 3.dp
+                        )
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(16.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = ruangan.nama,
+                                    fontSize = 18.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+
+                                Surface(
+                                    shape = RoundedCornerShape(20.dp),
+                                    color = if (ruangan.tersedia) {
+                                        AvailableGreen.copy(alpha = 0.12f)
+                                    } else {
+                                        UnavailableGray.copy(alpha = 0.12f)
+                                    }
+                                ) {
+                                    Text(
+                                        text = if (ruangan.tersedia) {
+                                            "Tersedia"
+                                        } else {
+                                            "Tidak Tersedia"
+                                        },
+                                        color = if (ruangan.tersedia) {
+                                            AvailableGreen
+                                        } else {
+                                            UnavailableGray
+                                        },
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        modifier = Modifier.padding(
+                                            horizontal = 10.dp,
+                                            vertical = 6.dp
+                                        )
+                                    )
+                                }
+                            }
+
+                            Spacer(modifier = Modifier.height(12.dp))
+
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.LocationOn,
+                                    contentDescription = null,
+                                    tint = Color.Gray,
+                                    modifier = Modifier.size(17.dp)
+                                )
+
+                                Text(
+                                    text = "${ruangan.gedung} • ${ruangan.lantai}",
+                                    fontSize = 12.sp,
+                                    color = Color.Gray
+                                )
+                            }
+
+                            Spacer(modifier = Modifier.height(7.dp))
+
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.AccessTime,
+                                    contentDescription = null,
+                                    tint = Color.Gray,
+                                    modifier = Modifier.size(17.dp)
+                                )
+
+                                Text(
+                                    text = "Kapasitas ${ruangan.kapasitas}",
+                                    fontSize = 12.sp,
+                                    color = Color.Gray
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
 
