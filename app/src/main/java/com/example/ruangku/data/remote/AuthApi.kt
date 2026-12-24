@@ -15,3 +15,8 @@ interface AuthApi {
         @Body request: RegisterRequest
     ): Response<RegisterResponse>
 
+    @POST("api/auth/login")
+    suspend fun login(
+        @Body request: LoginRequest
+    ): Response<LoginResponse>
+}
