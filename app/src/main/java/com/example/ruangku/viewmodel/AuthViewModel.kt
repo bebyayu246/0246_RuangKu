@@ -72,3 +72,67 @@ class AuthViewModel : ViewModel() {
         }
     }
 
+    fun register(
+        nama: String,
+        email: String,
+        password: String,
+        onSuccess: () -> Unit
+    ) {
+        if (
+            nama.isBlank() ||
+            email.isBlank() ||
+            password.isBlank()
+        ) {
+            errorMessage = "Semua data wajib diisi"
+            return
+        }
+
+        if (password.length < 8) {
+            errorMessage = "Kata sandi minimal 8 karakter"
+            return
+        }
+
+        viewModelScope.launch {
+            isLoading = true
+            errorMessage = null
+            successMessage = null
+
+            try {
+                val response = repository.register(
+                    nama = nama,
+                    email = email,
+                    password = password
+                )
+
+                val body = response.body()
+
+                if (
+                    response.isSuccessful &&
+                    body?.success == true
+                ) {
+                    successMessage = body.message
+                    onSuccess()
+                } else {
+                    errorMessage = when (response.code()) {
+                        400 -> "Data tidak valid"
+                        409 -> "Email sudah terdaftar"
+                        else -> "Registrasi gagal"
+                    }
+                }
+
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                errorMessage = "Tidak dapat terhubung ke server"
+            } finally {
+                isLoading = false
+            }
+        }
+    }
+
+    fun clearMessage() {
+        errorMessage = null
+        successMessage = null
+    }
+}
+
