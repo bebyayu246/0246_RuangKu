@@ -149,4 +149,22 @@ fun DashboardScreen(
                     )
                 }
             }
-
+            // PENCARIAN
+            item {
+                OutlinedTextField(
+                    value = pencarian,
+                    onValueChange = { pencarian = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    placeholder = {
+                        Text("Cari nama ruangan...")
+                    },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Outlined.Search,
+                            contentDescription = "Cari"
+                        )
+                    },
+                    singleLine = true,
+                    shape = RoundedCornerShape(14.dp)
+                )
+            }
