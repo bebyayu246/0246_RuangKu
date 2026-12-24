@@ -23,3 +23,13 @@ class AuthViewModel : ViewModel() {
     var successMessage by mutableStateOf<String?>(null)
         private set
 
+    fun login(
+        email: String,
+        password: String,
+        onSuccess: (LoginData) -> Unit
+    ) {
+        if (email.isBlank() || password.isBlank()) {
+            errorMessage = "Email dan kata sandi wajib diisi"
+            return
+        }
+
