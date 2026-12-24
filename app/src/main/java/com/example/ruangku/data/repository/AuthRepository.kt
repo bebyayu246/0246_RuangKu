@@ -27,3 +27,17 @@ class AuthRepository {
             )
         )
     }
+
+    suspend fun login(
+        email: String,
+        password: String
+    ): Response<LoginResponse> {
+
+        return authApi.login(
+            LoginRequest(
+                email = email,
+                password = password
+            )
+        )
+    }
+}
