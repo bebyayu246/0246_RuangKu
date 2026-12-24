@@ -168,3 +168,32 @@ fun DashboardScreen(
                     shape = RoundedCornerShape(14.dp)
                 )
             }
+            // FILTER GEDUNG
+            item {
+                Column {
+                    Text(
+                        text = "Pilih Gedung",
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    LazyRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        items(daftarGedung) { gedung ->
+                            FilterChip(
+                                selected = gedungTerpilih == gedung,
+                                onClick = {
+                                    gedungTerpilih = gedung
+                                },
+                                label = {
+                                    Text(gedung)
+                                }
+                            )
+                        }
+                    }
+                }
+            }
+
