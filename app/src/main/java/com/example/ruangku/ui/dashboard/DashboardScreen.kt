@@ -240,3 +240,24 @@ fun DashboardScreen(
                     }
                 }
             }
+            // JUDUL DAFTAR RUANGAN
+            item {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "Daftar Ruangan",
+                        fontSize = 19.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    Text(
+                        text = "${ruanganTersaring.size} ruangan",
+                        fontSize = 12.sp,
+                        color = Color.Gray
+                    )
+                }
+            }
+
