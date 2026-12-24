@@ -1,0 +1,17 @@
+package com.example.ruangku.data.remote
+
+import com.example.ruangku.data.model.LoginRequest
+import com.example.ruangku.data.model.LoginResponse
+import com.example.ruangku.data.model.RegisterRequest
+import com.example.ruangku.data.model.RegisterResponse
+import retrofit2.Response
+import retrofit2.http.Body
+import retrofit2.http.POST
+
+interface AuthApi {
+
+    @POST("api/auth/register")
+    suspend fun register(
+        @Body request: RegisterRequest
+    ): Response<RegisterResponse>
+
