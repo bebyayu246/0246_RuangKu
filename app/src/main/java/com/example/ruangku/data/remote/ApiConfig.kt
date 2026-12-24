@@ -22,3 +22,12 @@ object ApiConfig {
         .readTimeout(30, TimeUnit.SECONDS)
         .writeTimeout(30, TimeUnit.SECONDS)
         .build()
+
+    val retrofit: Retrofit = Retrofit.Builder()
+        .baseUrl(BASE_URL)
+        .client(client)
+        .addConverterFactory(
+            GsonConverterFactory.create()
+        )
+        .build()
+}
