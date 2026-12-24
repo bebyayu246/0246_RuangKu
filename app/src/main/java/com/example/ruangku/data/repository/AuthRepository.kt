@@ -13,3 +13,17 @@ class AuthRepository {
     private val authApi: AuthApi =
         ApiConfig.retrofit.create(AuthApi::class.java)
 
+    suspend fun register(
+        nama: String,
+        email: String,
+        password: String
+    ): Response<RegisterResponse> {
+
+        return authApi.register(
+            RegisterRequest(
+                nama = nama,
+                email = email,
+                password = password
+            )
+        )
+    }
