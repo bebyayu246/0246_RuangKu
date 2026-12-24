@@ -33,3 +33,42 @@ class AuthViewModel : ViewModel() {
             return
         }
 
+        viewModelScope.launch {
+            isLoading = true
+            errorMessage = null
+            successMessage = null
+
+            try {
+                val response = repository.login(
+                    email = email,
+                    password = password
+                )
+
+                val body = response.body()
+                val loginData = body?.data
+
+                if (
+                    response.isSuccessful &&
+                    body?.success == true &&
+                    loginData != null
+                ) {
+                    successMessage = body.message
+                    onSuccess(loginData)
+                } else {
+                    errorMessage = when (response.code()) {
+                        400 -> "Data tidak valid"
+                        401 -> "Email atau kata sandi salah"
+                        else -> "Login gagal. Periksa backend."
+                    }
+                }
+
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                errorMessage = "Tidak dapat terhubung ke server"
+            } finally {
+                isLoading = false
+            }
+        }
+    }
+
