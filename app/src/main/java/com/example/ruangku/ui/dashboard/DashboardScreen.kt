@@ -51,3 +51,82 @@ private data class RuanganDashboard(
     val tersedia: Boolean
 )
 
+@Composable
+fun DashboardScreen(
+    namaPengguna: String = "Pengguna",
+    onNotificationClick: () -> Unit = {},
+    onRoomClick: (String) -> Unit = {}
+) {
+    var pencarian by remember { mutableStateOf("") }
+    var gedungTerpilih by remember { mutableStateOf("Semua") }
+
+    val daftarGedung = listOf(
+        "Semua", "F1", "F2", "F3", "G1", "G2", "G3"
+    )
+
+    // Data sementara untuk tampilan Dashboard.
+    // Nantinya akan diganti dengan data dari API backend.
+    val daftarRuangan = listOf(
+        RuanganDashboard("F1.001", "F1", "Lantai 1", "40 orang", true),
+        RuanganDashboard("F1.002", "F1", "Lantai 1", "30 orang", false),
+        RuanganDashboard("F2.101", "F2", "Lantai 1", "50 orang", true),
+        RuanganDashboard("F2.102", "F2", "Lantai 1", "35 orang", true),
+        RuanganDashboard("F3.201", "F3", "Lantai 2", "45 orang", false),
+        RuanganDashboard("G1.001", "G1", "Lantai 1", "25 orang", true),
+        RuanganDashboard("G2.101", "G2", "Lantai 1", "40 orang", true),
+        RuanganDashboard("G3.201", "G3", "Lantai 2", "30 orang", false)
+    )
+
+    val ruanganTersaring = daftarRuangan.filter { ruangan ->
+        (gedungTerpilih == "Semua" ||
+                ruangan.gedung == gedungTerpilih) &&
+                ruangan.nama.contains(pencarian, ignoreCase = true)
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+    ) {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(
+                horizontal = 20.dp,
+                vertical = 20.dp
+            ),
+            verticalArrangement = Arrangement.spacedBy(18.dp)
+        ) {
+
+            // HEADER
+            item {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column {
+                        Text(
+                            text = "RuangKu",
+                            fontSize = 28.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+
+                        Text(
+                            text = "Fapertek UMY",
+                            fontSize = 13.sp,
+                            color = Color.Gray
+                        )
+                    }
+
+                    IconButton(onClick = onNotificationClick) {
+                        Icon(
+                            imageVector = Icons.Outlined.Notifications,
+                            contentDescription = "Notifikasi",
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(28.dp)
+                        )
+                    }
+                }
+            }
+
