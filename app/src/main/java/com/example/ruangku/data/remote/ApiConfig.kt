@@ -13,7 +13,7 @@ object ApiConfig {
 
     private val loggingInterceptor =
         HttpLoggingInterceptor().apply {
-            level = HttpLoggingInterceptor.Level.BODY
+            level = HttpLoggingInterceptor.Level.BASIC
         }
 
     private val client = OkHttpClient.Builder()
