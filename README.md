@@ -197,3 +197,18 @@ Berikut merupakan catatan perkembangan pengembangan project RuangKu berdasarkan 
 - Membuat AuthRepository untuk menghubungkan ViewModel dengan layanan API.
 - Membuat AuthViewModel untuk mengelola proses autentikasi pengguna.
 - Menyiapkan struktur frontend untuk integrasi Login dan Registrasi dengan backend RuangKu.
+
+📌 **Progres 25 Desember 2026 – Integrasi Autentikasi Android dan Pengelolaan Sesi Login**
+
+- Memperbaiki konfigurasi dan error pada Android Studio.
+- Mengintegrasikan fitur registrasi pengguna dengan backend.
+- Mengintegrasikan fitur login pengguna menggunakan Retrofit.
+- Menghubungkan aplikasi Android dengan backend Node.js Express.
+- Mengimplementasikan penyimpanan token JWT menggunakan DataStore Preferences.
+- Membuat TokenManager untuk menyimpan, membaca, dan menghapus token.
+- Mengimplementasikan pemeriksaan sesi login pengguna.
+- Menerapkan login otomatis ketika token masih valid.
+- Mengimplementasikan fungsi logout dan penghapusan token.
+- Mengatur navigasi Login, Register, dan Dashboard berdasarkan sesi pengguna.
+- Melakukan pengujian autentikasi menggunakan Android Emulator.
+- Memastikan aplikasi berhasil di-build dan dijalankan.
