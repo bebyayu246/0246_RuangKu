@@ -134,6 +134,11 @@ dependencies {
         platform(libs.firebase.bom)
     )
 
+    // Tambahan Compose Runtime
+    implementation(
+        "androidx.compose.runtime:runtime"
+    )
+
     implementation(libs.firebase.messaging)
 
     // =========================
