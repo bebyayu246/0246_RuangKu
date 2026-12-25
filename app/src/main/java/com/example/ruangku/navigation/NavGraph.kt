@@ -14,11 +14,15 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.ruangku.ui.auth.LoginScreen
 import com.example.ruangku.ui.auth.RegisterScreen
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.ruangku.viewmodel.AuthViewModel
 
 @Composable
 fun NavGraph(
     navController: NavHostController
 ) {
+    val authViewModel: AuthViewModel = viewModel()
+
     NavHost(
         navController = navController,
         startDestination = Screen.Login.route
@@ -28,9 +32,15 @@ fun NavGraph(
         composable(Screen.Login.route) {
             LoginScreen(
                 onLoginClick = { email, password ->
-                    navController.navigate(Screen.Dashboard.route) {
-                        popUpTo(Screen.Login.route) {
-                            inclusive = true
+
+                    authViewModel.login(
+                        email = email,
+                        password = password
+                    ) {
+                        navController.navigate(Screen.Dashboard.route) {
+                            popUpTo(Screen.Login.route) {
+                                inclusive = true
+                            }
                         }
                     }
                 },
@@ -44,10 +54,13 @@ fun NavGraph(
         composable(Screen.Register.route) {
             RegisterScreen(
                 onRegisterClick = { nama, email, password ->
-                    navController.navigate(Screen.Dashboard.route) {
-                        popUpTo(Screen.Login.route) {
-                            inclusive = true
-                        }
+
+                    authViewModel.register(
+                        nama = nama,
+                        email = email,
+                        password = password
+                    ) {
+                        navController.popBackStack()
                     }
                 },
                 onLoginClick = {
