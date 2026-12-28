@@ -212,3 +212,18 @@ Berikut merupakan catatan perkembangan pengembangan project RuangKu berdasarkan 
 - Mengatur navigasi Login, Register, dan Dashboard berdasarkan sesi pengguna.
 - Melakukan pengujian autentikasi menggunakan Android Emulator.
 - Memastikan aplikasi berhasil di-build dan dijalankan.
+
+📌 **Progres 24–28 Desember 2026 – Pengembangan Backend dan Integrasi Fitur**
+
+- Menyempurnakan autentikasi dan otorisasi User dan Admin.
+- Mengembangkan fitur pengelolaan gedung, ruangan, dan fasilitas.
+- Mengembangkan fitur pengajuan, pengubahan, dan pembatalan peminjaman.
+- Mengembangkan fitur persetujuan dan penolakan peminjaman oleh Admin.
+- Mengembangkan fitur riwayat peminjaman dan notifikasi pengguna.
+- Mengembangkan fitur pengelolaan profil pengguna.
+- Menguji berbagai endpoint REST API menggunakan Postman.
+- Melakukan validasi data dan hak akses berdasarkan role pengguna.
+- Menginstal Firebase Admin SDK pada backend RuangKu.
+- Mengonfigurasi Firebase Cloud Messaging menggunakan service account.
+- Mengamankan konfigurasi Firebase menggunakan environment variables.
+- Menyiapkan backend untuk integrasi dengan aplikasi Android RuangKu.
