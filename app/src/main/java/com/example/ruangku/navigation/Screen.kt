@@ -27,9 +27,14 @@ sealed class Screen(val route: String) {
         }
     }
 
-    data object Schedule : Screen("schedule")
+    data object Schedule : Screen("schedule?roomId={roomId}") {
+        fun createRoute(roomId: Int = 0): String = "schedule?roomId=$roomId"
+    }
 
-    data object Booking : Screen("booking")
+    data object Booking : Screen("booking?roomId={roomId}&bookingId={bookingId}") {
+        fun createRoute(roomId: Int = 0, bookingId: Int = 0): String =
+            "booking?roomId=$roomId&bookingId=$bookingId"
+    }
 
     data object BookingHistory : Screen("booking_history")
 
@@ -52,4 +57,6 @@ sealed class Screen(val route: String) {
     data object AdminSchedule : Screen("admin_schedule")
 
     data object AdminBooking : Screen("admin_booking")
+
+    data object AdminUsers : Screen("admin_users")
 }
