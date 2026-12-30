@@ -34,8 +34,13 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+import com.example.ruangku.utils.RuangKuValidationConfig
+import com.example.ruangku.utils.ValidationUtils
+import java.util.Locale
+
 @Composable
 fun RegisterScreen(
+    isLoading: Boolean = false,
     onRegisterClick: (String, String, String) -> Unit = { _, _, _ -> },
     onLoginClick: () -> Unit = {}
 ) {
@@ -124,7 +129,11 @@ fun RegisterScreen(
                         email = it
                         pesanError = ""
                     },
-                    label = { Text("Email") },
+                    label = { Text("Email UMY") },
+                    placeholder = { Text("Contoh: udin@mail.umy.ac.id") },
+                    supportingText = {
+                        Text("Wajib email UMY, contoh: udin@mail.umy.ac.id")
+                    },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(
@@ -186,34 +195,28 @@ fun RegisterScreen(
                 Spacer(modifier = Modifier.height(24.dp))
 
                 Button(
+                    enabled = !isLoading,
                     onClick = {
+                        val nameError = ValidationUtils.validateName(nama)
+                        val cleanEmail = email.trim().lowercase(Locale.ROOT)
+                        val emailError = ValidationUtils.validateUmyEmail(cleanEmail)
+
                         pesanError = when {
-                            nama.isBlank() ->
-                                "Nama lengkap tidak boleh kosong"
-
-                            email.isBlank() ->
-                                "Email tidak boleh kosong"
-
-                            !android.util.Patterns.EMAIL_ADDRESS
-                                .matcher(email.trim()).matches() ->
-                                "Format email tidak valid"
-
-                            password.length < 8 ->
-                                "Kata sandi minimal 8 karakter"
-
+                            nameError != null -> nameError
+                            emailError != null -> emailError
+                            password.length < RuangKuValidationConfig.MIN_PASSWORD_LENGTH ->
+                                "Kata sandi minimal ${RuangKuValidationConfig.MIN_PASSWORD_LENGTH} karakter"
                             konfirmasiPassword.isBlank() ->
                                 "Konfirmasi kata sandi tidak boleh kosong"
-
                             password != konfirmasiPassword ->
                                 "Kata sandi tidak sama"
-
                             else -> ""
                         }
 
                         if (pesanError.isEmpty()) {
                             onRegisterClick(
-                                nama.trim(),
-                                email.trim(),
+                                ValidationUtils.normalizeSpaces(nama),
+                                cleanEmail,
                                 password
                             )
                         }

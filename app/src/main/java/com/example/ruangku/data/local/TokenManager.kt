@@ -23,6 +23,9 @@ class TokenManager(context: Context) {
 
         private val TOKEN_KEY =
             stringPreferencesKey("access_token")
+
+        private val REFRESH_TOKEN_KEY =
+            stringPreferencesKey("refresh_token")
     }
 
     // Mengambil token yang tersimpan
@@ -41,6 +44,20 @@ class TokenManager(context: Context) {
                 preferences[TOKEN_KEY]
             }
 
+    // Mengambil refresh token yang tersimpan
+    val getRefreshToken: Flow<String?> =
+        dataStore.data
+            .catch { exception ->
+                if (exception is IOException) {
+                    emit(emptyPreferences())
+                } else {
+                    throw exception
+                }
+            }
+            .map { preferences ->
+                preferences[REFRESH_TOKEN_KEY]
+            }
+
     // Menyimpan token
     suspend fun saveToken(token: String) {
 
@@ -50,12 +67,20 @@ class TokenManager(context: Context) {
         }
     }
 
+    // Menyimpan refresh token
+    suspend fun saveRefreshToken(refreshToken: String) {
+        dataStore.edit { preferences ->
+            preferences[REFRESH_TOKEN_KEY] = refreshToken
+        }
+    }
+
     // Menghapus token
     suspend fun clearToken() {
 
         dataStore.edit { preferences ->
 
             preferences.remove(TOKEN_KEY)
+            preferences.remove(REFRESH_TOKEN_KEY)
         }
     }
 }

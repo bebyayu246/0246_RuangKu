@@ -3,6 +3,8 @@ package com.example.ruangku.data.repository
 import com.example.ruangku.data.local.TokenManager
 import com.example.ruangku.data.model.LoginRequest
 import com.example.ruangku.data.model.LoginResponse
+import com.example.ruangku.data.model.LogoutRequest
+import com.example.ruangku.data.model.RefreshTokenRequest
 import com.example.ruangku.data.model.RegisterRequest
 import com.example.ruangku.data.model.RegisterResponse
 import com.example.ruangku.data.remote.ApiConfig
@@ -17,13 +19,11 @@ class AuthRepository(
     private val authApi: AuthApi =
         ApiConfig.retrofit.create(AuthApi::class.java)
 
-    // Proses registrasi
     suspend fun register(
         nama: String,
         email: String,
         password: String
     ): Response<RegisterResponse> {
-
         return authApi.register(
             RegisterRequest(
                 nama = nama,
@@ -33,12 +33,10 @@ class AuthRepository(
         )
     }
 
-    // Proses login
     suspend fun login(
         email: String,
         password: String
     ): Response<LoginResponse> {
-
         return authApi.login(
             LoginRequest(
                 email = email,
@@ -47,17 +45,33 @@ class AuthRepository(
         )
     }
 
-    // Menyimpan token setelah login berhasil
-    suspend fun saveToken(token: String) {
-        tokenManager.saveToken(token)
+    suspend fun refreshToken(refreshToken: String): Response<LoginResponse> {
+        return authApi.refreshToken(RefreshTokenRequest(refreshToken))
     }
 
-    // Mengambil token yang tersimpan
+    suspend fun logoutApi(refreshToken: String?) {
+        try {
+            authApi.logout(LogoutRequest(refreshToken))
+        } catch (_: Exception) {
+            // Tetap lanjutkan penghapusan token lokal
+        }
+    }
+
+    suspend fun saveTokens(accessToken: String, refreshToken: String?) {
+        tokenManager.saveToken(accessToken)
+        if (!refreshToken.isNullOrBlank()) {
+            tokenManager.saveRefreshToken(refreshToken)
+        }
+    }
+
     suspend fun getToken(): String? {
         return tokenManager.getToken.first()
     }
 
-    // Menghapus token saat logout
+    suspend fun getRefreshToken(): String? {
+        return tokenManager.getRefreshToken.first()
+    }
+
     suspend fun clearToken() {
         tokenManager.clearToken()
     }

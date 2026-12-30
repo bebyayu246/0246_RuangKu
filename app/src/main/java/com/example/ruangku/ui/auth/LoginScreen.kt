@@ -31,8 +31,12 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+import com.example.ruangku.utils.ValidationUtils
+import java.util.Locale
+
 @Composable
 fun LoginScreen(
+    isLoading: Boolean = false,
     onLoginClick: (String, String) -> Unit = { _, _ -> },
     onRegisterClick: () -> Unit = {}
 ) {
@@ -105,6 +109,10 @@ fun LoginScreen(
                         pesanError = ""
                     },
                     label = { Text("Email") },
+                    placeholder = { Text("Contoh: udin@mail.umy.ac.id") },
+                    supportingText = {
+                        Text("User wajib email UMY, contoh: udin@mail.umy.ac.id")
+                    },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(
@@ -146,24 +154,19 @@ fun LoginScreen(
                 Spacer(modifier = Modifier.height(24.dp))
 
                 Button(
+                    enabled = !isLoading,
                     onClick = {
+                        val cleanEmail = email.trim().lowercase(Locale.ROOT)
+                        val emailError = ValidationUtils.validateEmailFormat(cleanEmail)
                         pesanError = when {
-                            email.isBlank() ->
-                                "Email tidak boleh kosong"
-
-                            !android.util.Patterns.EMAIL_ADDRESS
-                                .matcher(email.trim()).matches() ->
-                                "Format email tidak valid"
-
-                            password.isBlank() ->
-                                "Kata sandi tidak boleh kosong"
-
+                            emailError != null -> emailError
+                            password.isBlank() -> "Kata sandi tidak boleh kosong"
                             else -> ""
                         }
 
                         if (pesanError.isEmpty()) {
                             onLoginClick(
-                                email.trim(),
+                                cleanEmail,
                                 password
                             )
                         }
