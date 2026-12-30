@@ -197,3 +197,33 @@ Berikut merupakan catatan perkembangan pengembangan project RuangKu berdasarkan 
 - Membuat AuthRepository untuk menghubungkan ViewModel dengan layanan API.
 - Membuat AuthViewModel untuk mengelola proses autentikasi pengguna.
 - Menyiapkan struktur frontend untuk integrasi Login dan Registrasi dengan backend RuangKu.
+
+📌 **Progres 25 Desember 2026 – Integrasi Autentikasi Android dan Pengelolaan Sesi Login**
+
+- Memperbaiki konfigurasi dan error pada Android Studio.
+- Mengintegrasikan fitur registrasi pengguna dengan backend.
+- Mengintegrasikan fitur login pengguna menggunakan Retrofit.
+- Menghubungkan aplikasi Android dengan backend Node.js Express.
+- Mengimplementasikan penyimpanan token JWT menggunakan DataStore Preferences.
+- Membuat TokenManager untuk menyimpan, membaca, dan menghapus token.
+- Mengimplementasikan pemeriksaan sesi login pengguna.
+- Menerapkan login otomatis ketika token masih valid.
+- Mengimplementasikan fungsi logout dan penghapusan token.
+- Mengatur navigasi Login, Register, dan Dashboard berdasarkan sesi pengguna.
+- Melakukan pengujian autentikasi menggunakan Android Emulator.
+- Memastikan aplikasi berhasil di-build dan dijalankan.
+
+📌 **Progres 24–28 Desember 2026 – Pengembangan Backend dan Integrasi Fitur**
+
+- Menyempurnakan autentikasi dan otorisasi User dan Admin.
+- Mengembangkan fitur pengelolaan gedung, ruangan, dan fasilitas.
+- Mengembangkan fitur pengajuan, pengubahan, dan pembatalan peminjaman.
+- Mengembangkan fitur persetujuan dan penolakan peminjaman oleh Admin.
+- Mengembangkan fitur riwayat peminjaman dan notifikasi pengguna.
+- Mengembangkan fitur pengelolaan profil pengguna.
+- Menguji berbagai endpoint REST API menggunakan Postman.
+- Melakukan validasi data dan hak akses berdasarkan role pengguna.
+- Menginstal Firebase Admin SDK pada backend RuangKu.
+- Mengonfigurasi Firebase Cloud Messaging menggunakan service account.
+- Mengamankan konfigurasi Firebase menggunakan environment variables.
+- Menyiapkan backend untuk integrasi dengan aplikasi Android RuangKu.
