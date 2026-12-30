@@ -227,3 +227,19 @@ Berikut merupakan catatan perkembangan pengembangan project RuangKu berdasarkan 
 - Mengonfigurasi Firebase Cloud Messaging menggunakan service account.
 - Mengamankan konfigurasi Firebase menggunakan environment variables.
 - Menyiapkan backend untuk integrasi dengan aplikasi Android RuangKu.
+
+🗓️ Minggu 3 (Final)
+
+📌 **Progres 29–30 Desember 2026 – Penyelesaian Fitur, Validasi Terpusat, dan Finalisasi Project**
+
+- Membuat konfigurasi dan helper validasi terpusat pada backend (`validationConfig.js`, `commonValidator.js`) serta frontend (`RuangKuValidationConfig`, `ValidationUtils`).
+- Memperketat validasi nama lengkap (minimal 2 huruf, menolak angka/simbol saja) pada registrasi dan edit biodata.
+- Menerapkan kewajiban email domain UMY (`@umy.ac.id` dan `@mail.umy.ac.id`) pada registrasi dan login User sambil tetap mempertahankan login Admin.
+- Menyempurnakan endpoint Profil, Edit Biodata, dan menambahkan endpoint `GET /api/profile/users` khusus Admin.
+- Memindahkan kolom lokasi lantai (`Lantai Dasar`, `Lantai 1–3`) dari Gedung ke Ruangan (beserta skrip migrasi aman `addLokasiToRooms.js`) dan membatasi kapasitas ruangan maksimal 300 orang.
+- Menambahkan endpoint `GET /api/rooms/:id/availability` untuk pengecekan ketersediaan ruangan berdasarkan jadwal kegiatan dan peminjaman yang disetujui.
+- Menerapkan validasi nama kegiatan jadwal, tujuan peminjaman, kalender dinamis tahun berjalan (`Asia/Jakarta`), dan jam peminjaman kampus 07.00–19.00 WIB.
+- Menyempurnakan integrasi notifikasi database dan pengiriman push notification melalui Firebase Admin SDK (FCM).
+- Menambahkan fitur pencarian (CRUDS penuh) pada 5 modul utama serta penyimpanan file lokal pada aplikasi Android.
+- Menambahkan unit test validasi backend (`tests/validationTest.js`) dan frontend (`ValidationUtilsTest.kt`) serta memverifikasi seluruh build dan pengujian berjalan sukses.
+
